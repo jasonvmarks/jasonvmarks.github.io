@@ -3,479 +3,628 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jason Marks · Mission Control</title>
-<meta name="description" content="Jason Marks — BYU Information Systems + Statistics. Data engineering, ML, and full-stack builds.">
+<title>Jason Marks · Software &amp; Data</title>
+<meta name="description" content="Jason Marks. Information Systems and Statistics student at BYU, building software and working with data: engineering, analytics, and data science.">
+<meta property="og:title" content="Jason Marks · Software &amp; Data">
+<meta property="og:description" content="Information Systems + Statistics at BYU. Software development, data engineering, analytics, and data science.">
+<meta property="og:image" content="https://jasonvmarks.github.io/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/jason.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#05070d; --panel:rgba(14,20,32,.72); --line:#1b2638; --line2:#2a3a55;
-  --text:#e8eef7; --muted:#7f8ea6; --amber:#ffb547; --cyan:#3be8ff; --green:#5cff9d; --red:#ff5c7a;
-}
+html{color-scheme:light}
+:root{--bg-rgb:246,248,250;--btnbg:#ffffff;--btnbg-h:#eef4f1;--bg:#f6f8fa;--bg2:#ffffff;--line:#dbe2e9;--line2:#c3ccd6;--display:"IBM Plex Sans",system-ui,sans-serif;--text:#14223a;--soft:#3b4a62;--muted:#5b687d;--hi:#1d6b52;--accent:#1d6b52;--accent-soft:#e6f1ec;--navy:#14223a;--ok:#b9c2e6;--blue:#b9c2e6}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Space Grotesk",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .mono{font-family:"JetBrains Mono",monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
-::selection{background:var(--amber);color:#000}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+::selection{background:var(--accent);color:#fff}
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark]:root{--bg-rgb:18,26,38;--bg:#121a26;--bg2:#1a2433;--btnbg:#1a2433;--btnbg-h:#22303f;--line:#2a3647;--line2:#3a4a5f;--text:#e8edf3;--soft:#c3ccd8;--muted:#93a0b3;--hi:#6cc8a0;--accent:#6cc8a0;--accent-soft:#17302a;--navy:#6cc8a0}
+html[data-theme=dark] .btn.hi{color:#0f1a16}
+html[data-theme=dark] .term{border-color:#46577f}
+html[data-theme=dark] .hero-bg::before{filter:saturate(.55) brightness(.85)}
+html[data-theme=dark] .hero-bg::after{background:linear-gradient(90deg,rgba(18,26,38,.92) 0%,rgba(18,26,38,.62) 42%,rgba(18,26,38,.15) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(18,26,38,0) 24%)}
+*{transition-property:background-color,border-color,color;transition-duration:.25s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:72px}
 
-/* backgrounds */
-#stars{position:fixed;inset:0;z-index:0}
-.grid-bg{position:fixed;inset:0;z-index:1;pointer-events:none;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
-.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
-  background:radial-gradient(circle,rgba(59,232,255,.10),transparent 60%);transform:translate(-50%,-50%);transition:opacity .3s}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;font-size:14px}
+.logo{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px}
+.logo b{color:var(--accent)}
+.nav nav{display:flex;gap:26px;color:var(--soft)}
+.nav nav a{position:relative;padding:4px 0}
+.nav nav a:hover,.nav nav a.active{color:var(--text)}
+.nav nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent)}
+.nav .right{display:flex;align-items:center;gap:10px}
+.icon-btn{width:34px;height:34px;display:inline-grid;place-items:center;border:1px solid var(--line2);background:var(--btnbg);color:var(--text);border-radius:4px;cursor:pointer;font-size:15px}
+.icon-btn:hover{border-color:var(--text)}
+#menuBtn{display:none}
+/* hobbies */
+.hob-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.hob-photos figure{margin:0}
+.hob-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:3px}
+.hob-photos figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.hob-list{display:grid;grid-template-columns:repeat(5,1fr);gap:0 32px;border-top:1px solid var(--line)}
+.hob-list div{padding:16px 0;border-bottom:1px solid var(--line)}
+.hob-list h3{font-size:17px;font-weight:600;color:var(--text);margin-bottom:4px}
+.hob-list p{font-size:14.5px;color:var(--soft);line-height:1.5}
+@media(max-width:960px){.hob-list{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.hob-photos{grid-template-columns:1fr}.hob-list{grid-template-columns:1fr}}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,26,36,.88);display:none;place-items:center;padding:40px;cursor:zoom-out}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(1400px,100%);max-height:85vh;border-radius:4px}
+.lightbox p{color:#d4d4d4;font-family:"IBM Plex Sans",sans-serif;font-size:12px;margin-top:12px;text-align:center}
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:110;background:#36455c;color:#ececea;font-size:14px;padding:10px 16px;border-radius:4px;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* motion */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nav .status{display:flex;align-items:center;gap:8px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;color:var(--soft)}
 
-/* top status bar */
-.status{position:sticky;top:0;z-index:20;background:rgba(5,7,13,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.status .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;font-size:12px}
-.status .id{display:flex;align-items:center;gap:10px;color:var(--amber);font-weight:700;letter-spacing:.08em}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.status nav{display:flex;gap:22px;color:var(--muted)}
-.status nav a{transition:.15s}
-.status nav a:hover{color:var(--cyan)}
-.status nav a span{color:var(--line2)}
-.clock{color:var(--muted)}
 
 /* hero */
-header{min-height:calc(100vh - 56px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:60px 0}
-.eyebrow{font-size:12px;color:var(--cyan);letter-spacing:.2em;margin-bottom:18px}
-h1{font-size:clamp(46px,7.5vw,92px);line-height:.95;font-weight:700;letter-spacing:-.035em}
-h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--amber)}
-.type{margin:26px 0 30px;font-size:15px;color:var(--muted);min-height:48px}
-.type b{color:var(--green);font-weight:500}
-.caret{display:inline-block;width:9px;height:18px;background:var(--amber);vertical-align:-3px;animation:pulse 1s steps(1) infinite}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font-family:"JetBrains Mono",monospace;font-size:13px;padding:12px 18px;border:1px solid var(--line2);
-  border-radius:4px;position:relative;transition:.2s;background:var(--panel)}
-.btn::before{content:"";position:absolute;top:-1px;left:-1px;width:8px;height:8px;border-top:2px solid var(--amber);border-left:2px solid var(--amber)}
-.btn::after{content:"";position:absolute;bottom:-1px;right:-1px;width:8px;height:8px;border-bottom:2px solid var(--amber);border-right:2px solid var(--amber)}
-.btn:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
-.btn.go{background:var(--amber);color:#120a00;border-color:var(--amber);font-weight:700}
-.btn.go:hover{color:#120a00;box-shadow:0 0 30px rgba(255,181,71,.35)}
+.hero-bg{position:relative;overflow:hidden}
+.hero-bg::before{content:"";position:absolute;inset:0;background:url("assets/bg-utah-peaks.jpg") center 62%/cover no-repeat;filter:saturate(1.05) contrast(1.02)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--bg-rgb),.86) 0%,rgba(var(--bg-rgb),.62) 42%,rgba(var(--bg-rgb),.12) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(var(--bg-rgb),0) 24%)}
+.hero-bg .wrap{position:relative;z-index:2}
+.hero{padding:72px 0 72px}
+.hero .me{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.hero .me img{width:92px;height:92px;object-fit:cover;border-radius:4px;border:1px solid var(--line2)}
+.hero .me .kicker{margin:0}
+.hero .kicker{font-size:15px;line-height:1.6;font-weight:600;color:var(--accent);margin-bottom:16px}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(38px,4.4vw,60px);font-weight:600;letter-spacing:-.02em;line-height:1;white-space:nowrap;margin-bottom:24px}
+.hero .role{font-size:21px;font-weight:400;max-width:560px;line-height:1.45}
+.hero .role em{font-style:normal;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{font-size:14px;font-weight:600;padding:12px 18px;border:1px solid var(--line2);background:var(--btnbg);border-radius:4px;transition:.15s;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{border-color:var(--accent);background:var(--btnbg-h)}
+.btn.hi{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.hi:hover{background:#155540;border-color:#155540}
 
-/* orbit radar */
-.radar{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
-.radar .ring{position:absolute;inset:0;border:1px dashed var(--line2);border-radius:50%}
-.radar .ring:nth-child(2){inset:15%;border-style:solid;border-color:var(--line)}
-.radar .ring:nth-child(3){inset:32%;border-color:var(--line2)}
-.radar .sweep{position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg,rgba(59,232,255,.28),transparent 25%);animation:spin 5s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.radar .core{position:absolute;inset:41%;border-radius:50%;background:radial-gradient(circle,var(--amber),#a8590a);
-  box-shadow:0 0 60px rgba(255,181,71,.5);display:grid;place-items:center;font-weight:700;color:#1a0d00;font-size:clamp(16px,3vw,26px)}
-.sat{position:absolute;top:50%;left:50%;font-size:11px;color:var(--cyan);white-space:nowrap}
-.sat i{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:6px;box-shadow:0 0 8px var(--cyan)}
+/* terminal */
+.term{--muted:#8a93b8;--ok:#b9c2e6;--blue:#a9b4dc;background:#253041;color:#d4d4d4;border:1px solid #1b2330;border-radius:10px 10px 6px 6px;overflow:hidden;font-family:"JetBrains Mono","Ubuntu Mono",monospace;font-size:13.5px}
+.term .bar{position:relative;display:flex;align-items:center;justify-content:center;height:40px;padding:0 10px;background:#36455c;border-bottom:1px solid #1b2330;color:#ececea;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:13px;font-weight:600}
+.term .bar .tabicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;border:1.5px solid #9aa3c9;border-radius:3px;display:grid;place-items:center;font:700 8px/1 "JetBrains Mono",monospace;color:#9aa3c9}
+.term .bar .wm{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:8px}
+.term .bar .wm i{width:22px;height:22px;border-radius:50%;background:#46577f;display:grid;place-items:center;color:#ececea;font:400 13px/1 "IBM Plex Sans",sans-serif;font-style:normal}
+.term .bar .wm i.x{background:#526492}
+#out{height:330px;overflow-y:auto;padding:12px 14px 2px;line-height:1.55;color:#d4d4d4;scrollbar-width:thin;scrollbar-color:#526492 transparent}
+#out>div{white-space:pre-wrap}
+#out .cmd{color:#ececea}
+#out .p,.inrow .p{color:#b9c2e6;font-weight:700}
+#out .d,.inrow .d{color:#868fb8;font-weight:700}
+#out .h{color:#ececea;font-weight:700}
+#out .b{color:#a9b4dc}
+#out a{color:#a9b4dc;text-decoration:underline;text-underline-offset:2px}
+.inrow{display:flex;gap:0;padding:2px 14px 14px;align-items:center;white-space:pre}
+#cmd{flex:1;background:transparent;border:none;outline:none;color:#ececea;font:inherit;caret-color:#ececea;margin-left:.6ch}
+#cmd::placeholder{color:#6b769c}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chips button{font:inherit;font-size:11.5px;color:#d4d4d4;background:#2c384c;border:1px solid #46577f;border-radius:3px;padding:3px 8px;cursor:pointer}
+.chips button:hover{color:#fff;border-color:#868fb8}
 
-/* telemetry */
-.telemetry{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(6px)}
-.telemetry div{padding:26px 22px;border-right:1px solid var(--line)}
-.telemetry div:last-child{border:none}
-.telemetry .n{font-size:38px;font-weight:700;color:var(--amber);line-height:1}
-.telemetry .l{font-size:11px;color:var(--muted);letter-spacing:.12em;margin-top:8px}
 
-section{padding:110px 0}
-.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px}
-.sec-head .num{font-size:13px;color:var(--amber)}
-.sec-head h2{font-size:clamp(32px,4.5vw,52px);letter-spacing:-.02em;line-height:1}
-.sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
-
-/* panels */
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;backdrop-filter:blur(6px);position:relative}
-.panel .bar{display:flex;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);letter-spacing:.1em}
-.panel .bar .ok{color:var(--green)}
+/* sections */
+section{padding:56px 0}
+.head{margin-bottom:24px;display:flex;align-items:baseline;gap:16px}
+.head h2{font-size:24px;font-weight:600;letter-spacing:-.01em;color:var(--text)}
+.head::after{content:"";flex:1;height:1px;background:var(--line)}
+.head h2::after{content:"";display:block;width:32px;height:3px;background:var(--accent);margin-top:8px}
 
 /* about */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
-.about .body{padding:28px;font-size:17px;color:#c6d1e2}
-.about .body p+p{margin-top:16px}
-.about .body em{color:var(--amber);font-style:normal}
-.kv{padding:8px 0}
-.kv div{display:flex;justify-content:space-between;padding:12px 22px;border-bottom:1px dashed var(--line);font-size:13px}
-.kv div:last-child{border:none}
-.kv b{color:var(--muted);font-weight:400}
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:56px}
+.about .lead{font-family:var(--display);font-size:26px;font-weight:500;line-height:1.35;color:var(--text);margin-bottom:20px;letter-spacing:-.01em}
+.about p{font-size:16.5px;color:var(--soft);margin-bottom:14px;max-width:620px}
+.paths{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:22px;border-top:1px solid var(--line)}
+.paths div{padding:12px 0;border-bottom:1px solid var(--line)}
+.paths b{display:block;font-family:var(--display);font-weight:600;font-size:15px;color:var(--text)}
+.paths span{font-size:13px;color:var(--muted)}
+.side{border-top:1px solid var(--line)}
+.side .grp{padding:16px 0;border-bottom:1px solid var(--line)}
+.side h4{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.side li{list-style:none;font-size:15px;color:var(--text);padding:3px 0}
+.side li small{color:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;margin-left:6px}
+.proj+.proj{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+.proj.flip .shots{order:2}
+.proj.solo{grid-template-columns:1fr}.proj.solo .info{max-width:720px}
+.proj .shots.n1 .s1{position:relative;inset:auto;width:100%}.proj .shots.n1{aspect-ratio:auto;margin-bottom:0;align-self:start}
+.info p.sum{font-size:18px;color:var(--text);margin-bottom:16px;line-height:1.5}
+.info p.desc{font-size:15.5px;color:var(--soft);margin-bottom:14px;line-height:1.65}
+.techgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.techgrid div{background:var(--bg2);padding:12px 14px}
+.techgrid span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.techgrid b{font-family:var(--display);font-weight:500;font-size:14.5px;color:var(--text);line-height:1.35}
+.info .note{font-size:13.5px;color:var(--muted);font-style:italic;margin:4px 0 18px}
+.proj .shots.n2 .s1{inset:0 22% auto 0}.proj .shots.n2 .s2{width:62%;right:0;top:40%}.proj .shots.n2{margin-bottom:60px}
+.info .live.wip i{background:#d4d4d4;box-shadow:none}
+/* coursework */
+.cgroups{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cgroups h4{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px}
+.course{background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:13px 16px;margin-bottom:8px}
+.course b{display:block;font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--text);line-height:1.3}
+.course span{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted)}
+/* project */
+.proj{display:grid;grid-template-columns:1.35fr 1fr;gap:40px}
+.proj>*,.log>*,.hero>*{min-width:0}
+.shots{position:relative;aspect-ratio:1552/744;margin-bottom:76px}
+.shot{position:absolute;border-radius:5px;overflow:hidden;border:1px solid var(--line2);background:var(--bg2);transition:transform .4s ease;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot .chrome{display:flex;gap:6px;align-items:center;padding:8px 10px;background:#14223a;border-bottom:1px solid #14223a;font-family:"IBM Plex Sans",sans-serif;font-size:10.5px;color:var(--muted)}
+.shot .chrome i{width:8px;height:8px;border-radius:50%;background:#526492}
+.shot .chrome span{margin-left:8px;color:#d4d4d4}
+.shot.s1{inset:0 18% auto 0;z-index:3}
+.shot.s2{width:58%;right:0;top:34%;z-index:2}
+.shot.s3{width:44%;left:6%;top:64%;z-index:4}
+.shots:hover .s2{transform:translate(10px,-6px)}.shots:hover .s3{transform:translate(-8px,10px)}
+.info h3{font-family:var(--display);font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin-bottom:10px}
+.info .live{display:inline-flex;gap:7px;align-items:center;font-size:13.5px;font-weight:500;color:var(--soft);margin-bottom:16px}
+.info .live i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.info p{color:var(--soft);margin-bottom:14px;font-size:16px}
+.feat{list-style:none;margin:20px 0;border-top:1px solid var(--line)}
+.feat li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.feat li span{color:var(--muted);font-size:13px;text-align:right}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px}
+.tech span{font-family:"IBM Plex Sans",sans-serif;font-size:12px;color:var(--soft);border:1px solid var(--line2);padding:4px 9px;border-radius:2px}
 
-/* missions */
-.featured{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-bottom:60px}
-.mission{padding:0;overflow:hidden;transition:.25s}
-.mission:hover{border-color:var(--amber);transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(255,181,71,.25)}
-.mission .inner{padding:26px}
-.mission h3{font-size:24px;margin-bottom:4px;letter-spacing:-.01em}
-.mission .role{font-size:12px;color:var(--cyan);margin-bottom:14px}
-.mission ul{list-style:none;color:var(--muted);font-size:14px;margin-bottom:18px}
-.mission li{padding-left:18px;position:relative;margin-bottom:6px}
-.mission li::before{content:"▸";position:absolute;left:0;color:var(--amber)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.chips span{font-family:"JetBrains Mono",monospace;font-size:11px;padding:4px 9px;border:1px solid var(--line2);border-radius:3px;color:var(--cyan)}
-.links{display:flex;gap:18px;font-family:"JetBrains Mono",monospace;font-size:13px}
-.links a{color:var(--amber)}
-.links a:hover{text-decoration:underline}
+/* commits */
+.log{display:grid;grid-template-columns:1fr;gap:28px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:24px}
+.card h4{font-size:13px;font-family:"IBM Plex Sans",sans-serif;font-weight:500;color:var(--muted);margin-bottom:16px;display:flex;justify-content:space-between}
+.card h4 a{color:var(--soft);text-decoration:underline}
+.commit{display:grid;grid-template-columns:70px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:baseline}
+.commit:last-child{border:none}
+.commit .sha{font-family:"JetBrains Mono",monospace;font-size:12px;color:#868fb8}
+.commit .msg{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.commit .when{font-family:"IBM Plex Sans",sans-serif;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.repo{display:block;padding:14px 0;border-bottom:1px dashed var(--line)}
+.repo:last-child{border:none}
+.repo b{font-family:var(--display);font-weight:600;font-size:16px}.repo:hover b{color:var(--accent);text-decoration:underline}
+.repo p{color:var(--soft);font-size:14px}
+.repo small{font-family:"IBM Plex Sans",sans-serif;color:var(--muted);font-size:11.5px}
+.empty{color:var(--muted);font-size:14px}
 
-.repo-head{font-size:13px;color:var(--muted);margin-bottom:18px}
-.repo-head b{color:var(--green);font-weight:500}
-.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.repo{padding:18px;transition:.2s;display:flex;flex-direction:column}
-.repo:hover{border-color:var(--cyan)}
-.repo h4{font-size:15px;margin-bottom:4px;word-break:break-word}
-.repo .meta{font-size:11px;color:var(--muted);margin-bottom:10px}
-.repo p{font-size:13px;color:var(--muted);flex:1;margin-bottom:12px}
+/* experience */
+.xp{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:180px 1fr 1.2fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row .when{font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--muted);padding-top:4px}
+.row h3{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.25}
+.row .org{color:var(--soft);font-size:15px;margin-top:2px}
+.row ul{list-style:none;color:var(--soft);font-size:15px}
+.row li{padding-left:16px;position:relative;margin-bottom:5px}
+.row li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--accent)}
 
-/* systems / skills */
-.systems{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.sys{padding:22px}
-.sys h4{font-size:11px;letter-spacing:.16em;color:var(--amber);margin-bottom:14px}
-.sys .item{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.sys .item:last-child{border:none}
-.sys .item i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
-
-/* flight log */
-.log{position:relative;padding-left:34px}
-.log::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--amber),var(--cyan),transparent)}
-.entry{position:relative;margin-bottom:22px}
-.entry::before{content:"";position:absolute;left:-31px;top:24px;width:11px;height:11px;border:2px solid var(--amber);background:var(--bg);transform:rotate(45deg)}
-.entry .inner{padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:6px 20px}
-.entry h3{font-size:20px}
-.entry .when{font-size:12px;color:var(--muted);text-align:right}
-.entry .org{font-size:13px;color:var(--cyan);grid-column:1/-1}
-.entry ul{grid-column:1/-1;list-style:none;color:var(--muted);font-size:14px;margin-top:8px}
-.entry li{padding-left:18px;position:relative;margin-bottom:4px}
-.entry li::before{content:"›";position:absolute;left:2px;color:var(--amber)}
-.entry li b{color:var(--text);font-weight:500}
+/* repos + skills side by side */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.pair .skills{grid-template-columns:1fr 1fr;gap:20px 28px}
+@media(max-width:960px){.pair{grid-template-columns:1fr}}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.skills h4{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:14px}
+.skills ul{list-style:none}
+.skills li{font-family:var(--display);font-weight:500;font-size:17px;padding:7px 0;border-bottom:1px solid var(--line)}
 
 /* contact */
-.contact{text-align:center;padding:70px 30px}
-.contact h2{font-size:clamp(36px,6vw,72px);letter-spacing:-.03em;line-height:1;margin:14px 0 18px}
-.contact h2 span{color:var(--amber)}
-.contact p{color:var(--muted);max-width:560px;margin:0 auto 30px}
-.contact .btns{justify-content:center}
+.contact{margin:24px 0 56px;padding:48px;border-radius:6px;position:relative;overflow:hidden;color:#ececea}
+.contact::before{content:"";position:absolute;inset:0;background:url("assets/bg-wasatch.jpg") center 72%/cover no-repeat}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,34,58,.94) 0%,rgba(20,34,58,.72) 50%,rgba(20,34,58,.2) 100%)}
+.contact>*{position:relative;z-index:2}
+.contact .head h2{color:#d4d4d4}.contact .head::after{background:rgba(236,236,234,.25)}
+.contact p{color:#ececea;font-size:18px;margin:0 0 26px;max-width:560px}
+.contact .btn{background:rgba(236,236,234,.12);border-color:rgba(236,236,234,.4);color:#ececea}
+.contact .btn:hover{background:rgba(236,236,234,.22);border-color:#ececea}
+.contact .btn.hi{background:#ececea;color:#36455c;border-color:#ececea}
+.contact .btn.hi:hover{background:#fff}
 
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media(max-width:900px){
-  header{grid-template-columns:1fr;min-height:auto;padding:50px 0 70px}
-  .radar{max-width:300px;order:-1}
-  .telemetry{grid-template-columns:repeat(2,1fr)}
-  .telemetry div:nth-child(2){border-right:none}
-  .telemetry div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .about,.featured{grid-template-columns:1fr}
-  .systems{grid-template-columns:repeat(2,1fr)}
-  .status nav{display:none}
+@media(max-width:960px){
+  #menuBtn{display:inline-grid}
+  .nav nav{display:none;position:absolute;top:58px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px clamp(20px,4vw,64px) 14px}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .nav nav a.active::after{display:none}
+  .hero .grid,.proj,.log,.about{grid-template-columns:1fr}
+  .proj.flip .shots{order:0}
+  .paths{grid-template-columns:1fr}
+  .cgroups{grid-template-columns:1fr 1fr}
+  .hero h1{white-space:normal}
+  .row{grid-template-columns:1fr;gap:8px}
+  .skills{grid-template-columns:1fr 1fr}
+  section{padding:48px 0}
+  .shots{margin-bottom:60px}
 }
-@media(max-width:520px){.systems{grid-template-columns:1fr}.entry .inner{grid-template-columns:1fr}.entry .when{text-align:left}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:560px){.techgrid{grid-template-columns:1fr}.cgroups{grid-template-columns:1fr}.contact{padding:32px}.skills{grid-template-columns:1fr}.commit{grid-template-columns:60px 1fr}.commit .when{display:none}}
+
+/* big screens: scale the whole layout up so it fills wide monitors */
+@media(min-width:1700px){body{zoom:1.15}}
+@media(min-width:2000px){body{zoom:1.3}}
+@media(min-width:2400px){body{zoom:1.5}}
+/* phones */
+@media(max-width:560px){
+  .hero{padding:36px 0 44px}
+  .hero .me{margin-bottom:18px}
+  .hero .me img{width:72px;height:72px}
+  .hero h1{font-size:40px;margin-bottom:16px}
+  .hero .role{font-size:17.5px}
+  .btns{margin-top:22px}
+  .btns .btn{flex:1 1 auto;justify-content:center}
+  #out{height:230px}
+  section{padding:40px 0}
+  .about .lead{font-size:21px}
+  .about{gap:28px}
+  .contact{margin:16px 0 40px}
+}
 </style>
 </head>
 <body>
-<canvas id="stars"></canvas>
-<div class="grid-bg"></div>
-<div class="glow" id="glow"></div>
 
-<div class="status">
+<div class="nav">
   <div class="wrap">
-    <div class="id mono"><span class="dot"></span>JM // ONLINE</div>
-    <nav class="mono">
-      <a href="#about"><span>01</span> about</a>
-      <a href="#missions"><span>02</span> missions</a>
-      <a href="#systems"><span>03</span> systems</a>
-      <a href="#log"><span>04</span> flight log</a>
-      <a href="#contact"><span>05</span> contact</a>
-    </nav>
-    <div class="clock mono" id="clock">PROVO, UT</div>
+    <a href="#" class="logo">jason<b>.</b>marks</a>
+    <nav><a href="#about">About</a><a href="#work">Work</a><a href="#stack">Skills</a><a href="#experience">Experience</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a></nav>
+    <div class="right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </div>
 
-<div class="wrap">
-  <header>
+<div class="hero-bg"><div class="wrap">
+  <header class="hero">
+    <div class="grid">
     <div>
-      <p class="eyebrow mono">// INFORMATION SYSTEMS · STATISTICS · BYU</p>
-      <h1>Jason<br><span class="out">Marks</span></h1>
-      <p class="type mono" id="type"></p>
+      <div class="me"><img src="assets/jason.jpg" alt="Jason Marks" width="92" height="92"><p class="kicker">Software and data<br>BYU, Provo, Utah</p></div>
+      <h1>Jason Marks</h1>
+      <p class="role">I'm an Information Systems student at BYU with a minor in Statistics, originally from Tucson, Arizona, and I plan to earn an MS in Computer Science. I'm a builder at heart, whether that's software, a data project, or something in the shop, and I'm working toward a career in software and data.</p>
       <div class="btns">
-        <a class="btn go" href="all_trails_analysis.html">▸ Latest: Mapping the Wild</a>
-        <a class="btn" href="Jason_Marks_Resume.pdf" target="_blank">resume.pdf</a>
-        <a class="btn" id="gh-btn" target="_blank">github</a>
-        <a class="btn" href="https://www.linkedin.com/in/jasonmarks10" target="_blank">linkedin</a>
+        <a class="btn" href="https://github.com/jasonvmarks" target="_blank">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/jasonmarks10" target="_blank">LinkedIn ↗</a>
+        <a class="btn hi" href="Jason_Marks_Resume.pdf" target="_blank">Résumé ↗</a>
       </div>
     </div>
-    <div class="radar" id="radar">
-      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-      <div class="sweep"></div>
-      <div class="core mono">JM</div>
+
+    <div class="term" id="term">
+      <div class="bar"><span class="tabicon">&gt;_</span><span>jason@portfolio: ~</span><span class="wm"><i>&#8211;</i><i>&#9633;</i><i class="x">&#215;</i></span></div>
+      <div id="out" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <label class="inrow"><span class="p">jason@portfolio</span>:<span class="d">~</span>$<input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal input. Type help for commands." placeholder="type a command…"></label>
+    </div>
     </div>
   </header>
+</div></div>
 
-  <div class="telemetry reveal">
-    <div><div class="n mono" data-count="3.82" data-dec="2">0</div><div class="l mono">GPA / 4.00</div></div>
-    <div><div class="n mono" data-count="50" data-suf="+">0</div><div class="l mono">ENTITIES CONSOLIDATED</div></div>
-    <div><div class="n mono" data-count="700" data-suf="+">0</div><div class="l mono">INVESTOR RECORDS</div></div>
-    <div><div class="n mono" data-count="100" data-pre="$" data-suf="K+">0</div><div class="l mono">MISSTATEMENTS CUT / QTR</div></div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="sec-head reveal"><span class="num mono">01</span><h2>About</h2><span class="rule"></span></div>
+<section id="about">
+  <div class="wrap">
+    <div class="head"><h2>About</h2></div>
     <div class="about">
-      <div class="panel reveal">
-        <div class="bar mono"><span>OPERATOR_PROFILE.md</span><span class="ok">● VERIFIED</span></div>
-        <div class="body">
-          <p>I'm an <em>Information Systems</em> student at BYU's Marriott School with a minor in <em>Statistics</em>. I'm aiming for data engineering, ML, and mission systems software.</p>
-          <p>My work so far has been in accounting: consolidating financials for 50+ entities at Reef Capital and auditing 15 dining locations at BYU. Working with that much messy real-world data is what got me into automation, and then into building full-stack apps.</p>
-          <p>Before BYU I spent two years in <em>Ulaanbaatar, Mongolia</em> teaching English and mentoring volunteers, and before that I built manufacturing workflows at a hardware startup. Off the clock I weld, work wood and metal, and go backpacking.</p>
+      <div>
+        <p class="lead">I love learning how things work, and then using what I learn to solve real problems.</p>
+        <p>The work I want to do is in software and data: building tools people use, designing systems that run reliably, and digging into data to find answers. I'm looking for a company where I can start my career and make a real difference by solving the problems that keep the business moving forward. After BYU, I plan to work full-time and earn a master's in Computer Science along the way.</p>
+        <p>Outside of tech, I'm married and spend my free time building things by hand: 3D printing and designing my own parts, welding, and woodworking. I also play basketball and football, and I'm usually in the middle of a book. A few favorites: <em>The Intelligent Investor</em>, <em>The Psychology of Money</em>, <em>How to Win Friends and Influence People</em>, Walter Isaacson's <em>Steve Jobs</em>, and Brandon Sanderson's <em>Reckoners</em> series.</p>
+        <div class="paths">
+          <div><b>Software engineering</b><span>APIs, backend, applications</span></div>
+          <div><b>Data engineering</b><span>pipelines, databases, cloud</span></div>
+          <div><b>Data science</b><span>statistics, machine learning, AI</span></div>
+          <div><b>Data analytics</b><span>SQL, dashboards, insights</span></div>
         </div>
       </div>
-      <div class="panel reveal">
-        <div class="bar mono"><span>SPEC_SHEET</span><span>REV 2026</span></div>
-        <div class="kv mono">
-          <div><b>base</b><span>Provo, UT</span></div>
-          <div><b>origin</b><span>Tucson, AZ</span></div>
-          <div><b>degree</b><span>B.S. IS + Stats</span></div>
-          <div><b>launch</b><span>Apr 2028</span></div>
-          <div><b>gpa</b><span>3.82</span></div>
-          <div><b>languages</b><span>EN · Mongolian</span></div>
-          <div><b>rank</b><span>Eagle Scout</span></div>
-          <div><b>relocation</b><span style="color:var(--green)">open</span></div>
-        </div>
+      <div class="side">
+        <div class="grp"><h4>Looking for</h4><ul><li>Software &amp; data internships</li><li>Tech internships</li><li>Part-time work</li></ul></div>
+        <div class="grp"><h4>Learning now</h4><ul><li>C++ <small>self-study</small></li><li>Linux <small>self-study</small></li><li>AWS Cloud Practitioner <small>certification</small></li></ul></div>
+        <div class="grp"><h4>Also</h4><ul><li>Eagle Scout</li><li>Mongolian <small>advanced</small></li></ul></div>
+        <div class="grp"><h4>Next</h4><ul><li>B.S. Information Systems <small>2028</small></li><li>M.S. Computer Science <small>planned</small></li></ul></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- MISSIONS -->
-  <section id="missions">
-    <div class="sec-head reveal"><span class="num mono">02</span><h2>Missions</h2><span class="rule"></span></div>
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Work</h2></div>
+    <div id="projects"></div>
+  </div>
+</section>
 
-    <div class="featured">
-      <article class="panel mission reveal">
-        <div class="bar mono"><span>MISSION 001</span><span class="ok">● LIVE</span></div>
-        <div class="inner">
-          <h3>Mapping the Wild</h3>
-          <div class="role mono">Statistical modeling · Dec 2026</div>
-          <ul>
-            <li>What makes a National Park trail worth five stars? ANCOVA on 3,000+ trails across 44 parks</li>
-            <li>Tested a route type × views interaction; priced out waterfalls, wildlife, and views with emmeans</li>
-            <li>Built a baseline-adjusted park leaderboard and audited every model assumption</li>
-          </ul>
-          <div class="chips"><span>R</span><span>lm()</span><span>emmeans</span><span>car</span><span>ggplot2</span><span>Quarto</span></div>
-          <div class="links"><a href="all_trails_analysis.html">Read the analysis →</a><a href="all_trails_analysis.qmd">Source →</a></div>
-        </div>
-      </article>
-
-      <article class="panel mission reveal">
-        <div class="bar mono"><span>MISSION 002</span><span class="ok">● LIVE</span></div>
-        <div class="inner">
-          <h3>Marks Investment Analytics</h3>
-          <div class="role mono">Full-stack · Jul 2026 – present</div>
-          <ul>
-            <li>Personal finance web app with 10+ TypeScript calculators (mortgage, budget, retirement) and React charts</li>
-            <li>Live market data through a Yahoo Finance API layer; Supabase (PostgreSQL) for storage</li>
-            <li>Git/GitHub workflow with continuous deployment on Vercel. I made the stack and architecture calls.</li>
-          </ul>
-          <div class="chips"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Tailwind</span><span>Supabase</span><span>Vercel</span></div>
-          <div class="links"><a href="https://marks-financial-services.vercel.app" target="_blank">Launch app →</a></div>
-        </div>
-      </article>
-
-      <article class="panel mission reveal">
-        <div class="bar mono"><span>MISSION 003</span><span>COMPLETE</span></div>
-        <div class="inner">
-          <h3>BYU Portfolio + Memory Match</h3>
-          <div class="role mono">Front-end · Dec 2025</div>
-          <ul>
-            <li>Multi-page responsive site in HTML/CSS with BYU brand styling and custom navigation</li>
-            <li>JavaScript memory-match game: card-flip logic, a shuffle algorithm, DOM manipulation</li>
-            <li>Bootstrap grid plus an embedded interactive Tableau visualization</li>
-          </ul>
-          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>Tableau</span></div>
-        </div>
-      </article>
-    </div>
-
-    <p class="repo-head mono">$ git ls-remote <b>github.com/<span id="gh-user"></span></b></p>
-    <div class="repos" id="repos"><p class="mono" style="color:var(--muted)">scanning repositories…</p></div>
-  </section>
-
-  <!-- SYSTEMS -->
-  <section id="systems">
-    <div class="sec-head reveal"><span class="num mono">03</span><h2>Systems</h2><span class="rule"></span></div>
-    <div class="systems">
-      <div class="panel sys reveal"><h4 class="mono">DEVELOPMENT</h4>
-        <div class="item">Python<i></i></div><div class="item">JavaScript<i></i></div><div class="item">TypeScript<i></i></div><div class="item">React / Next.js<i></i></div><div class="item">HTML / CSS<i></i></div><div class="item">Tailwind · Bootstrap<i></i></div></div>
-      <div class="panel sys reveal"><h4 class="mono">DATA &amp; ANALYTICS</h4>
-        <div class="item">SQL / PostgreSQL<i></i></div><div class="item">Supabase<i></i></div><div class="item">Tableau<i></i></div><div class="item">R · tidyverse<i></i></div><div class="item">Regression / ANCOVA<i></i></div><div class="item">Quarto<i></i></div><div class="item">Excel modeling<i></i></div></div>
-      <div class="panel sys reveal"><h4 class="mono">AI</h4>
-        <div class="item">Claude Code<i></i></div><div class="item">AI-assisted dev<i></i></div><div class="item">Prompt design<i></i></div></div>
-      <div class="panel sys reveal"><h4 class="mono">TOOLING</h4>
-        <div class="item">Git / GitHub<i></i></div><div class="item">Vercel CI/CD<i></i></div><div class="item">Xero<i></i></div><div class="item">Microsoft Office<i></i></div></div>
-    </div>
-  </section>
-
-  <!-- FLIGHT LOG -->
-  <section id="log">
-    <div class="sec-head reveal"><span class="num mono">04</span><h2>Flight Log</h2><span class="rule"></span></div>
+<section id="activity" style="padding-top:0">
+  <div class="wrap pair">
+    <div>
+    <div class="head"><h2>Repositories</h2></div>
     <div class="log">
-      <div class="entry reveal"><div class="panel inner">
-        <h3>Systems Engineer (Part-Time)</h3><div class="when mono">DEC 2026 — NOW</div>
-        <div class="org mono">Cedar Bluff Companies · Remote</div>
-      </div></div>
-      <div class="entry reveal"><div class="panel inner">
-        <h3>Accounting Intern</h3><div class="when mono">APR 2026 — NOV 2026</div>
-        <div class="org mono">Reef Capital Partners · Lehi, UT</div>
-        <ul>
-          <li>Consolidated financials across <b>50+ entities</b> and properties</li>
-          <li>Maintained investment records for <b>700+ investors</b> with proprietary data tools</li>
-          <li>Reconciled bank accounts and statements for month-end close; coded invoices in Xero</li>
-        </ul>
-      </div></div>
-      <div class="entry reveal"><div class="panel inner">
-        <h3>Accountant 1</h3><div class="when mono">AUG 2025 — NOW</div>
-        <div class="org mono">BYU Dining Services · Provo, UT</div>
-        <ul>
-          <li>Audited 15 locations, cutting inventory misstatements by <b>$100K+ per quarter</b></li>
-          <li>Built Excel models that automate recurring financial reports</li>
-          <li>Process 100+ invoices weekly (<b>+15% efficiency</b>); recovered <b>$3K+/qtr</b> in supplier credits</li>
-        </ul>
-      </div></div>
-      <div class="entry reveal"><div class="panel inner">
-        <h3>Volunteer Representative &amp; ESL Teacher</h3><div class="when mono">MAY 2023 — JUN 2025</div>
-        <div class="org mono">The Church of Jesus Christ of Latter-day Saints · Ulaanbaatar, Mongolia</div>
-        <ul>
-          <li>Designed English lesson plans for <b>hundreds of students</b></li>
-          <li>Mentored 3 new volunteers; coordinated <b>300+ hours</b> of community service</li>
-        </ul>
-      </div></div>
-      <div class="entry reveal"><div class="panel inner">
-        <h3>Production Engineer</h3><div class="when mono">AUG 2021 — MAY 2022</div>
-        <div class="org mono">Cooksy (start-up) · Tucson, AZ</div>
-        <ul>
-          <li>Designed the end-to-end manufacturing and assembly workflow for a smart cooking device</li>
-          <li>Worked with leadership to bring Design for Manufacturing into future products</li>
-        </ul>
-      </div></div>
-      <div class="entry reveal"><div class="panel inner">
-        <h3>B.S. Information Systems · Minor in Statistics</h3><div class="when mono">EXPECTED APR 2028</div>
-        <div class="org mono">Brigham Young University · Marriott School of Business</div>
-        <ul>
-          <li>GPA <b>3.82</b> · VP, BYU Trivia Club</li>
-          <li>AIS · AI in Business Society · Accounting Society · Corporate Finance &amp; Advisory Association</li>
-        </ul>
-      </div></div>
+      <div class="card"><h4><span>$ ls ~/repos</span><span id="repocount"></span></h4><div id="repos"><p class="empty">fetching repos…</p></div></div>
     </div>
-  </section>
+    </div>
+    <div id="stack">
+    <div class="head"><h2>Skills</h2></div>
+    <div class="skills">
+      <div><h4>Languages</h4><ul><li>Python</li><li>SQL</li><li>R</li><li>TypeScript</li><li>JavaScript</li></ul></div>
+      <div><h4>Data &amp; analytics</h4><ul><li>pandas</li><li>Regression · emmeans</li><li>PostgreSQL</li><li>Tableau</li><li>Excel modeling</li></ul></div>
+      <div><h4>Software</h4><ul><li>React</li><li>Next.js</li><li>Supabase</li></ul></div>
+      <div><h4>Tools</h4><ul><li>Git &amp; GitHub</li><li>Vercel CI/CD</li></ul></div>
+    </div>
+    </div>
+  </div>
+</section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="panel contact reveal">
-      <p class="mono" style="color:var(--cyan);font-size:12px;letter-spacing:.2em">// OPEN CHANNEL</p>
-      <h2>Let's build<br>something <span>real.</span></h2>
-      <p>I'm looking for Summer 2027 internships in data engineering, ML/AI, and mission systems software.</p>
-      <div class="btns">
-        <a class="btn go" href="mailto:jasonvmarks@gmail.com">▸ jasonvmarks@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/jasonmarks10" target="_blank">linkedin</a>
-        <a class="btn" id="gh-btn3" target="_blank">github</a>
+<section id="coursework" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Relevant coursework</h2></div>
+    <div class="cgroups">
+      <div><h4>Programming &amp; algorithms</h4>
+        <div class="course"><b>Data Structures &amp; Algorithms</b><span>IS 537 · BYU</span></div>
+        <div class="course"><b>Algorithm Design</b><span>CSE 130 · BYU–Idaho</span></div>
+        <div class="course"><b>C Programming Language</b><span>CSE 121C · BYU–Idaho</span></div>
+        <div class="course"><b>Principles of Business Programming</b><span>IS 403 · BYU</span></div>
+      </div>
+      <div><h4>Systems, data &amp; security</h4>
+        <div class="course"><b>Database Systems</b><span>IS 402 · BYU</span></div>
+        <div class="course"><b>Data Engineering</b><span>IS 556 · BYU</span></div>
+        <div class="course"><b>Project Management &amp; Systems Design</b><span>IS 401 · BYU</span></div>
+        <div class="course"><b>Information Systems Security &amp; Controls</b><span>IS 414 · BYU</span></div>
+        <div class="course"><b>IT Infrastructure</b><span>IS 404 · BYU</span></div>
+        <div class="course"><b>Electric Circuit Analysis I</b><span>ECEN 150 · BYU–Idaho</span></div>
+      </div>
+      <div><h4>AI, math &amp; statistics</h4>
+        <div class="course"><b>Predictive AI</b><span>IS 455 · BYU</span></div>
+        <div class="course"><b>Agentic AI in Business</b><span>IS 456 · BYU</span></div>
+        <div class="course"><b>Statistical Modeling I</b><span>STAT 230 · BYU</span></div>
+        <div class="course"><b>Calculus III (Multivariable)</b><span>MATH 215 · BYU–Idaho</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<section id="experience" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Experience</h2></div>
+    <div class="xp">
+      <div class="row"><div class="when">Apr 2026 – present</div><div><h3>Accounting Intern</h3><div class="org">Reef Capital Partners, Lehi, Utah</div></div>
+        <ul><li>Automated weekly Xero bank uploads with SQL and API checks, saving 4 hours a week</li><li>Built a Claude skill that cleans up reconciliation PDFs, saving 10 hours a month</li></ul></div>
+      <div class="row"><div class="when">Aug 2025 – present</div><div><h3>Accountant 1</h3><div class="org">BYU Dining Services, Provo, Utah</div></div>
+        <ul><li>Audited inventory across 15 dining locations, cutting misstatements by $100,000+ a quarter</li><li>Automated monthly journal entries with Claude skills, saving 5 hours a month</li></ul></div>
+      <div class="row"><div class="when">May 2023 – Jun 2025</div><div><h3>Volunteer Representative &amp; ESL Teacher</h3><div class="org">The Church of Jesus Christ of Latter-day Saints, Ulaanbaatar, Mongolia</div></div>
+        <ul><li>Designed English lessons and taught hundreds of students</li><li>Mentored 3 new volunteers</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>Outside of work</h2></div>
+    <div class="hob-photos">
+      <figure><img src="assets/hobbies/woodworking.jpg" alt="End-grain chess board table on a black steel base" loading="lazy"><figcaption>Chess table I built: hardwood top, welded steel base</figcaption></figure>
+      <figure><img src="assets/hobbies/welding.jpg" alt="A row of painted cut-steel signs on a shop table" loading="lazy"><figcaption>Cut-steel signs, welded and painted</figcaption></figure>
+      <figure><img src="assets/hobbies/printing.jpg" alt="3D-printed headphone stand and phone stand on a desk" loading="lazy"><figcaption>3D-printed headphone and phone stands</figcaption></figure>
+    </div>
+    <div class="hob-list">
+      <div><h3>Welding</h3><p>Cutting, welding and finishing steel signs, bases and frames.</p></div>
+      <div><h3>3D printing</h3><p>Printing on a Bambu Lab A1 and designing my own parts.</p></div>
+      <div><h3>Electronics</h3><p>Building a home lab and home server, and working on Raspberry Pi and ESP32 projects for fun.</p></div>
+      <div><h3>Woodworking</h3><p>Furniture and shop projects, like an end-grain chess table and butcher blocks.</p></div>
+      <div><h3>Reading</h3><p>Finance, psychology and all kinds of books. Favorites include <em>The Psychology of Money</em> and <em>The Intelligent Investor</em>.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <div class="head"><h2>Contact</h2></div>
+    <p>Looking for software and data internships and part-time work. Based in Provo, Utah.</p>
+    <div class="btns"><a class="btn hi copy-email" href="mailto:jasonvmarks@gmail.com" title="Click to copy">jasonvmarks@gmail.com <span style="opacity:.6;font-weight:500">⧉</span></a><a class="btn" href="tel:+15204424449">(520) 442-4449</a><a class="btn" href="https://www.linkedin.com/in/jasonmarks10" target="_blank">LinkedIn ↗</a><a class="btn" href="https://github.com/jasonvmarks" target="_blank">GitHub ↗</a><a class="btn" href="Jason_Marks_Resume.pdf" target="_blank">Résumé</a></div>
+  </div>
 </div>
 
-<footer><div class="wrap mono"><span>© <span id="yr"></span> Jason Marks</span><span>hand-built · HTML/CSS/JS · GitHub Pages</span></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="wrap"><span>© <span id="yr"></span> Jason Marks, Provo, Utah. <a href="tel:+15204424449">(520) 442-4449</a>, <a class="copy-email" href="mailto:jasonvmarks@gmail.com" title="Click to copy">jasonvmarks@gmail.com</a></span><span>Photos: <a href="https://unsplash.com/photos/WRL2FysCfds" target="_blank">Daniel Shapiro</a> &amp; <a href="https://unsplash.com/photos/VQcn7hnJbjE" target="_blank">Danny Burke</a> on Unsplash. <a href="https://github.com/jasonvmarks/jasonvmarks.github.io" target="_blank" style="text-decoration:underline">Site source</a></span></div></footer>
 
+<script>/* always load the newest project list (bypasses browser cache) */document.write('<script src="assets/projects.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
-const GITHUB_USER = "jasonvmarks";
-const HIDE = [GITHUB_USER.toLowerCase(), `${GITHUB_USER.toLowerCase()}.github.io`];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
 $("yr").textContent = new Date().getFullYear();
-$("gh-user").textContent = GITHUB_USER;
-["gh-btn","gh-btn3"].forEach(id => $(id).href = `https://github.com/${GITHUB_USER}`);
 
-// clock (Mountain Time)
-const tick = () => $("clock").textContent = "PROVO " + new Date().toLocaleTimeString("en-US",{timeZone:"America/Denver",hour12:false}) + " MT";
-tick(); setInterval(tick, 1000);
+// ---------- projects (data in assets/projects.js) ----------
+(function renderProjects(){
+  const list = window.PROJECTS || [];
+  $("projects").innerHTML = list.map((p, i) => {
+    const shots = (p.shots || []).slice(0, 3);
+    const shotHTML = shots.length ? `<div class="shots n${shots.length}">${shots.map((s, k) => `<div class="shot s${k + 1}"><div class="chrome"><i></i><i></i><i></i><span>${esc(s.label || "")}</span></div><img src="${esc(s.src)}" alt="${esc(s.alt || p.title)}" loading="lazy"></div>`).join("")}</div>` : "";
+    const st = p.status || "";
+    const links = (p.links || []).map((l, k) => `<a class="btn${k === 0 ? " hi" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("") + (p.caseStudy ? `<a class="btn" href="${esc(p.caseStudy)}">Read the case study →</a>` : "");
+    return `<div class="proj reveal${shots.length ? "" : " solo"}${i % 2 && shots.length ? " flip" : ""}">${shotHTML}
+      <div class="info">
+        ${st || p.dates ? `<div class="live${st.toLowerCase() === "live" ? "" : " wip"}"><i></i>${esc([st, p.dates || ""].filter(Boolean).join(", "))}</div>` : ""}
+        <h3>${esc(p.title)}</h3>
+        <p class="sum">${esc(p.summary || "")}</p>
+        ${(p.description || []).map(d => `<p class="desc">${esc(d)}</p>`).join("")}
+        ${p.features && p.features.length ? `<ul class="feat">${p.features.map(([a, b]) => `<li>${esc(a)}<span>${esc(b || "")}</span></li>`).join("")}</ul>` : ""}
+        ${p.techDetails && p.techDetails.length ? `<div class="techgrid">${p.techDetails.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+        ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+        ${p.tech && p.tech.length ? `<div class="tech">${p.tech.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        ${links ? `<div class="btns" style="margin-top:0">${links}</div>` : ""}
+      </div></div>`;
+  }).join("");
+})();
 
-// typewriter
-const lines = [
-  "> data engineering · ML/AI · mission systems",
-  "> full-stack: Next.js · TypeScript · Supabase",
-  "> 50+ entities consolidated, 700+ investor records",
-  "> stats in R: lm() · emmeans · ggplot2 · Quarto",
-  "> fluent in Python, SQL, and Mongolian"
-];
-let li = 0, ci = 0, del = false;
-function type(){
-  const t = lines[li];
-  $("type").innerHTML = `<b>jason@byu</b>:~$ ${esc(t.slice(0, ci))}<span class="caret"></span>`;
-  if (!del && ci < t.length) ci++;
-  else if (!del) { del = true; return setTimeout(type, 1800); }
-  else if (ci > 0) ci--;
-  else { del = false; li = (li + 1) % lines.length; }
-  setTimeout(type, del ? 18 : 42);
+// terminal projects command reads the same data
+const projectsText = () => (window.PROJECTS || []).map(p => `<span class="h">${esc(p.title)}</span>  [${esc((p.status || "").toLowerCase())}]
+  ${esc(p.summary || ((p.description || [""])[0].split(". ")[0] + "."))}
+  ${esc((p.tech && p.tech.length ? p.tech : (p.techDetails || []).map(t => t[1].split(/[;,:(]/)[0].trim())).join(" · "))}
+  ${(p.links || []).map(l => `→ <a href="${esc(l.url)}" target="_blank">${esc(l.label.toLowerCase())}</a>`).join("  ")}`).join("\n\n") + `\n<span style="color:var(--muted)">more on the way…</span>`;
+
+// ---------- working terminal ----------
+const out = $("out"), input = $("cmd");
+const print = html => { out.insertAdjacentHTML("beforeend", `<div>${html}</div>`); out.scrollTop = out.scrollHeight; };
+const C = {
+  help: () => `Available commands:
+<span class="b">whoami</span>      who I am
+<span class="b">about</span>       what I want to do next
+<span class="b">projects</span>    what I've built
+<span class="b">stack</span>       languages & tools
+<span class="b">learning</span>    what I'm teaching myself
+<span class="b">experience</span>  where I've worked
+<span class="b">education</span>   school
+<span class="b">interests</span>   life outside of tech
+<span class="b">books</span>       favorite reads
+<span class="b">contact</span>     how to reach me
+<span class="b">resume</span>      open my résumé
+<span class="b">github</span>      open my GitHub
+<span class="b">theme</span>       toggle light / dark mode
+<span class="b">neofetch</span>    system info, but it's me
+<span class="b">clear</span>       clear the screen`,
+  whoami: () => `Jason Marks
+Information Systems student at BYU, minor in Statistics (class of 2028).
+Originally from Tucson, AZ · based in Provo, UT.
+Plan: work full-time, then earn an MS in Computer Science.
+A builder at heart: software, data projects, and the shop.`,
+  about: () => `I love learning how things work, then using it
+to solve real problems.
+
+<span class="h">want to do</span>   software & data: tools people use,
+             reliable systems, answers from data
+<span class="h">paths</span>        software eng · data eng ·
+             data science · data analytics
+<span class="h">looking for</span>  software & data internships,
+             tech internships, part-time work
+<span class="h">goal</span>         start my career at a company and solve
+             problems that move the business forward`,
+  learning: () => `C++                     self-study
+Linux                   self-study
+AWS Cloud Practitioner  certification`,
+  interests: () => `married · 3D printing · welding · woodworking
+basketball · football · reading (type <span class="b">books</span>)`,
+  books: () => `The Intelligent Investor          Benjamin Graham
+The Psychology of Money           Morgan Housel
+How to Win Friends & Influence People
+                                  Dale Carnegie
+Steve Jobs                        Walter Isaacson
+The Reckoners series              Brandon Sanderson`,
+  projects: projectsText,
+  stack: () => `languages   Python, SQL, R, TypeScript, JavaScript
+data        pandas, R (lm, emmeans), PostgreSQL, Tableau, Excel
+software    React, Next.js, Supabase
+tools       Git, GitHub, Vercel`,
+  experience: () => `2026–now   Accounting Intern, Reef Capital Partners
+2025–now   Accountant 1, BYU Dining Services
+2023–2025  Volunteer Representative & ESL Teacher, Mongolia`,
+  education: () => `B.S. Information Systems, minor in Statistics
+Brigham Young University · expected April 2028 · GPA 3.82
+courses: Data Structures & Algorithms, Algorithm Design, C,
+         Database Systems, Data Engineering, Systems Design,
+         IS Security & Controls, Predictive AI, Agentic AI,
+         Statistical Modeling, Calculus III`,
+  contact: () => `email     <a href="mailto:jasonvmarks@gmail.com">jasonvmarks@gmail.com</a>
+phone     <a href="tel:+15204424449">(520) 442-4449</a>
+linkedin  <a href="https://www.linkedin.com/in/jasonmarks10" target="_blank">linkedin.com/in/jasonmarks10</a>
+github    <a href="https://github.com/jasonvmarks" target="_blank">github.com/jasonvmarks</a>`,
+  resume: () => { window.open("Jason_Marks_Resume.pdf", "_blank"); return "opening Jason_Marks_Resume.pdf…"; },
+  github: () => { window.open("https://github.com/jasonvmarks", "_blank"); return "opening github.com/jasonvmarks…"; },
+  ls: () => `<span class="d">projects</span>  <span class="d">coursework</span>  <span class="d">experience</span>  about.txt  books.txt  resume.pdf  contact.txt`,
+  pwd: () => `/home/jason`,
+  uname: () => `Linux portfolio 6.8.0-45-generic #45-Ubuntu SMP x86_64 GNU/Linux`,
+  neofetch: () => `<span class="p">jason</span>@<span class="p">portfolio</span>
+---------------
+<span class="p">Name</span>: Jason Marks
+<span class="p">Focus</span>: Software, data engineering, analytics, data science
+<span class="p">School</span>: BYU · Information Systems + Statistics (2028)
+<span class="p">Next</span>: MS in Computer Science
+<span class="p">Home</span>: Tucson, AZ → Provo, UT
+<span class="p">Languages</span>: Python, SQL, TypeScript, JavaScript
+<span class="p">Data</span>: pandas, PostgreSQL, Tableau
+<span class="p">Learning</span>: C++, Linux, AWS
+<span class="p">Hobbies</span>: welding, 3D printing, electronics, woodworking, reading
+<span class="p">Shell</span>: bash 5.2
+<span class="p">Uptime</span>: building since 2021`,
+  date: () => new Date().toString(),
+  sudo: () => `nice try. but you can <span class="h">hire</span> me instead → type <span class="b">contact</span>`,
+  hire: () => `great choice. → <a href="mailto:jasonvmarks@gmail.com">jasonvmarks@gmail.com</a>`,
+  clear: () => { out.innerHTML = ""; return null; }
+};
+const history = []; let hi = 0;
+function run(raw){
+  const line = raw.trim(); if (!line) return;
+  history.push(line); hi = history.length;
+  print(`<span class="p">jason@portfolio</span>:<span class="d">~</span>$ <span class="cmd">${esc(line)}</span>`);
+  const name = line.split(/\s+/)[0].toLowerCase(), fn = C[name];
+  const res = fn ? fn() : `command not found: ${esc(name)}. type <span class="b">help</span>`;
+  if (res !== null && res !== undefined) print(`<pre style="font:inherit;white-space:pre-wrap">${res}</pre>`);
 }
-reduce ? ($("type").innerHTML = `<b>jason@byu</b>:~$ ${lines[0]}`) : type();
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") { run(input.value); input.value = ""; }
+  else if (e.key === "ArrowUp") { if (hi > 0) input.value = history[--hi]; e.preventDefault(); }
+  else if (e.key === "ArrowDown") { input.value = hi < history.length - 1 ? history[++hi] : (hi = history.length, ""); e.preventDefault(); }
+  else if (e.key === "Tab") { const m = Object.keys(C).filter(k => k.startsWith(input.value.toLowerCase())); if (m.length === 1) input.value = m[0]; e.preventDefault(); }
+});
+$("term").addEventListener("click", e => { if (!e.target.closest("a,button")) input.focus({preventScroll: true}); });
+["whoami", "about", "projects", "stack", "contact", "help"].forEach(c => { const b = document.createElement("button"); b.textContent = c; b.onclick = () => { run(c); input.focus({preventScroll: true}); }; $("chips").appendChild(b); });
+print(`Welcome to Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-45-generic x86_64)
 
-// radar satellites
-const sats = ["Python","SQL","R","TypeScript","React","Stats"];
-const radar = $("radar");
-const satEls = sats.map((s, i) => { const e = document.createElement("div"); e.className = "sat mono"; e.innerHTML = `<i></i>${s}`; radar.appendChild(e); return e; });
-function orbit(t){
-  const r = radar.offsetWidth / 2;
-  satEls.forEach((e, i) => {
-    const ring = i % 2 ? .84 : .58, sp = i % 2 ? .00012 : -.00018;
-    const a = (i / sats.length) * Math.PI * 2 + t * sp;
-    e.style.transform = `translate(${Math.cos(a) * r * ring - 6}px, ${Math.sin(a) * r * ring - 8}px)`;
-  });
-  if (!reduce) requestAnimationFrame(orbit);
-}
-requestAnimationFrame(orbit);
+<span style="color:var(--muted)"> * Portfolio:  https://jasonvmarks.github.io
+ * Résumé:     type 'resume'</span>
 
-// starfield
-const c = $("stars"), x = c.getContext("2d"); let W, H, stars = [];
-function size(){ W = c.width = innerWidth; H = c.height = innerHeight;
-  stars = Array.from({length: Math.min(220, W / 6)}, () => ({x: Math.random() * W, y: Math.random() * H, z: Math.random() * .8 + .2})); }
-function draw(){ x.clearRect(0, 0, W, H);
-  for (const s of stars){ s.y += s.z * .25; if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
-    x.fillStyle = `rgba(200,220,255,${s.z * .8})`; x.fillRect(s.x, s.y, s.z * 1.6, s.z * 1.6); }
-  if (!reduce) requestAnimationFrame(draw); }
-addEventListener("resize", size); size(); draw();
+Last login: ${new Date().toLocaleString("en-US",{weekday:"short",month:"short",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).replace(/,/g,"")} ${new Date().getFullYear()} from 10.0.0.22`);
+run("whoami");
+print(`<span style="color:var(--muted)"># this terminal works. type <span class="b">help</span>, or tap a command below.</span>`);
 
-// cursor glow
-addEventListener("pointermove", e => { $("glow").style.left = e.clientX + "px"; $("glow").style.top = e.clientY + "px"; });
-
-// reveal + counters
-const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
-  e.target.classList.add("in");
-  e.target.querySelectorAll("[data-count]").forEach(n => {
-    const end = +n.dataset.count, dec = +(n.dataset.dec || 0), pre = n.dataset.pre || "", suf = n.dataset.suf || ""; let st = null;
-    const step = ts => { st ??= ts; const p = Math.min((ts - st) / 1400, 1), v = end * (1 - Math.pow(1 - p, 3));
-      n.textContent = pre + v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
-  io.unobserve(e.target);
-}), {threshold: .15});
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-// live repos
-fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`)
+// ---------- live GitHub activity ----------
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000; if (s < 3600) return Math.max(1, Math.round(s / 60)) + "m ago"; if (s < 86400) return Math.round(s / 3600) + "h ago"; if (s < 2592000) return Math.round(s / 86400) + "d ago"; return new Date(d).toLocaleDateString("en-US",{month:"short",year:"numeric"}); };
+fetch("https://api.github.com/users/jasonvmarks/repos?per_page=100&sort=pushed")
   .then(r => { if (!r.ok) throw 0; return r.json(); })
   .then(repos => {
-    const list = repos.filter(r => !r.fork && !HIDE.includes(r.name.toLowerCase()))
-      .sort((a, b) => b.stargazers_count - a.stargazers_count || new Date(b.pushed_at) - new Date(a.pushed_at));
-    $("repos").innerHTML = list.length ? list.map(r => `
-      <a class="panel repo" href="${r.html_url}" target="_blank">
-        <h4>${esc(r.name)}</h4>
-        <div class="meta mono">${esc(r.language || "—")} · ${new Date(r.pushed_at).toLocaleDateString("en-US",{month:"short",year:"numeric"})}${r.stargazers_count ? " · ★ " + r.stargazers_count : ""}</div>
-        <p>${esc(r.description || "No description yet.")}</p>
-        <div class="links"><span style="color:var(--amber)">view source →</span></div>
-      </a>`).join("") : `<p class="mono" style="color:var(--muted)">// more repos coming online soon</p>`;
+    const own = repos.filter(r => !r.fork);
+    const shown = own.filter(r => !["jasonvmarks", "jasonvmarks.github.io"].includes(r.name.toLowerCase()));
+    $("repocount").textContent = shown.length + " public";
+    $("repos").innerHTML = shown.map(r => `<a class="repo" href="${r.html_url}" target="_blank"><b>${esc(r.name)}</b><p>${esc(r.description || (r.name.endsWith(".github.io") ? "This website." : "No description yet."))}</p><small>${esc(r.language || "")}${r.language ? " · " : ""}pushed ${ago(r.pushed_at)}</small></a>`).join("") || `<p class="empty">No public repos yet.</p>`;
   })
-  .catch(() => $("repos").innerHTML = `<p class="mono" style="color:var(--muted)">// <a style="color:var(--amber)" href="https://github.com/${GITHUB_USER}" target="_blank">browse repos on GitHub →</a></p>`);
+  .catch(() => { $("repos").innerHTML = `<p class="empty"><a href="https://github.com/jasonvmarks" target="_blank" style="text-decoration:underline">View on GitHub ↗</a></p>`; });
+
+// ---------- theme ----------
+const ICON = {moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`, sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`, menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`, close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`};
+const root = document.documentElement;
+const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const applyTheme = t => { root.dataset.theme = t; $("themeBtn").innerHTML = t === "dark" ? ICON.sun : ICON.moon; };
+applyTheme(store.get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("themeBtn").onclick = () => { const t = root.dataset.theme === "dark" ? "light" : "dark"; applyTheme(t); store.set("theme", t); };
+C.theme = () => { $("themeBtn").click(); return `switched to ${root.dataset.theme} mode`; };
+
+// ---------- mobile menu ----------
+const navEl = document.querySelector(".nav nav");
+$("menuBtn").onclick = () => { const o = navEl.classList.toggle("open"); $("menuBtn").setAttribute("aria-expanded", o); $("menuBtn").innerHTML = o ? ICON.close : ICON.menu; };
+navEl.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { navEl.classList.remove("open"); $("menuBtn").innerHTML = ICON.menu; $("menuBtn").setAttribute("aria-expanded", false); }));
+
+// ---------- active section ----------
+const links = [...navEl.querySelectorAll("a")], byId = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.classList.remove("active")); byId[e.target.id]?.classList.add("active"); } }), {rootMargin: "-45% 0px -50% 0px"});
+Object.keys(byId).forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+
+
+
+// ---------- lightbox ----------
+const lb = $("lightbox");
+document.querySelectorAll(".shot").forEach(sh => sh.addEventListener("click", () => {
+  const img = sh.querySelector("img"); $("lbImg").src = img.src; $("lbImg").alt = img.alt; $("lbCap").textContent = sh.querySelector(".chrome span").textContent; lb.classList.add("open"); }));
+
+lb.addEventListener("click", () => lb.classList.remove("open"));
+addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+// ---------- copy email ----------
+const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); };
+document.querySelectorAll(".copy-email").forEach(a => a.addEventListener("click", async e => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText("jasonvmarks@gmail.com"); toast("Email copied ✓"); }
+  catch { location.href = "mailto:jasonvmarks@gmail.com"; }
+}));
 </script>
 </body>
 </html>
