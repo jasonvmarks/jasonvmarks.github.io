@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Marks | Data Portfolio</title>
+<style>
+  :root { --bg:#14171c; --card:#1d2229; --text:#e6e8eb; --muted:#9aa4b0; --accent:#4fb38a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Courier New", ui-monospace, monospace; background:var(--bg); color:var(--text); line-height:1.6; }
+  nav { position:sticky; top:0; background:#101318; border-bottom:1px solid #2a3038; padding:14px 24px; display:flex; gap:24px; }
+  nav a { color:var(--text); text-decoration:none; }
+  nav a:hover { color:var(--accent); }
+  main { max-width:860px; margin:0 auto; padding:56px 24px; }
+  h1 { font-size:2.2rem; margin:0 0 8px; }
+  .bio { color:var(--muted); max-width:640px; }
+  h2 { margin-top:56px; border-bottom:1px solid #2a3038; padding-bottom:8px; }
+  .card { display:block; background:var(--card); border:1px solid #2a3038; border-radius:8px; padding:20px 24px; margin-top:16px; color:var(--text); text-decoration:none; }
+  .card:hover { border-color:var(--accent); }
+  .card h3 { margin:0 0 6px; color:var(--accent); }
+  .card p { margin:0; color:var(--muted); }
+  .tags { margin-top:10px; font-size:.85rem; color:var(--muted); }
+  footer { text-align:center; padding:32px; color:var(--muted); border-top:1px solid #2a3038; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#projects">Projects</a>
+  <a href="#about">About</a>
+</nav>
+<main>
+  <section id="home">
+    <h1>Jason Marks</h1>
+    <p class="bio">Information Systems student at BYU with a minor in Statistics. I like turning messy data into clear answers, using R, SQL, and Python.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <a class="card" href="all_trails_analysis.html">
+      <h3>Mapping the Wild</h3>
+      <p>What actually makes a National Park trail worth five stars? An ANCOVA analysis of 3,000+ trails, covering views, waterfalls, route layout, and an adjusted park leaderboard.</p>
+      <div class="tags">R · lm() · emmeans · car · ggplot2 · Quarto</div>
+    </a>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p class="bio">B.S. Information Systems, Statistics minor, Brigham Young University (expected April 2028).</p>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/jasonvmarks">GitHub</a>
+</footer>
+</body>
+</html>
