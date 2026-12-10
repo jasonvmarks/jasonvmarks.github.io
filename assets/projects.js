@@ -21,22 +21,24 @@ window.PROJECTS = [
     title: "Mapping the Wild",
     status: "Complete",
     dates: "Dec 2026",
-    summary: "What actually makes a National Park trail worth five stars? A regression study of 3,000+ trails across 44 parks.",
+    summary: "What makes hikers rate a National Park trail highly? I analyzed 3,147 trails in 44 parks to find out.",
     description: [
-      "I modeled AllTrails ratings with an ANCOVA in R, controlling for length, elevation gain, difficulty, and park. A route type × views interaction showed that views are worth the most on out-and-back trails, waterfalls are the most dependable upgrade, and loops beat out-and-backs. Then I built a baseline-adjusted park leaderboard: Canyonlands comes out on top once trails are compared apples to apples."
+      "Raw ratings can mislead, since short easy trails and long hard ones get rated differently. I built a regression model in R that compares trails on equal footing (same length, climb, and difficulty), then measured how much each feature adds to a trail's rating."
     ],
-    techDetails: [
-      ["Model", "Multiple linear regression (ANCOVA) with an interaction term"],
-      ["Inference", "Type II ANOVA, Tukey-adjusted emmeans contrasts, HC3 robust check"],
-      ["Visualization", "ggplot2: interaction plot, effect sizes, park leaderboard"],
-      ["Reporting", "Quarto, rendered to a self-contained HTML post"]
+    features: [
+      ["Waterfall", "+0.10 stars on any trail"],
+      ["Views", "+0.16 stars, mainly on out-and-back trails"],
+      ["Loop vs. out-and-back", "Loops rate 0.10 stars higher"],
+      ["Wildlife", "No clear effect"],
+      ["Best park, compared fairly", "Canyonlands"]
     ],
+    tech: ["R", "tidyverse", "Regression (ANCOVA)", "emmeans", "ggplot2", "Quarto"],
     links: [
-      { label: "Read the analysis", url: "all_trails_analysis.html" },
-      { label: "Quarto source", url: "all_trails_analysis.qmd" }
+      { label: "Read the full analysis", url: "all_trails_analysis.html" },
+      { label: "View the code", url: "all_trails_analysis.qmd" }
     ],
     shots: [
-      { src: "assets/trails-interaction.png", label: "Route type × views interaction", alt: "Adjusted mean rating by route type with and without views" }
+      { src: "assets/trails-interaction.png", label: "Trail ratings by route type, with and without views", alt: "Chart: views raise ratings most on out-and-back trails" }
     ]
   },
   {
