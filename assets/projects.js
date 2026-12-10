@@ -18,7 +18,7 @@
 */
 window.PROJECTS = [
   {
-    title: "Mapping the Wild",
+    title: "Worth the Climb",
     status: "Complete",
     dates: "Dec 2026",
     summary: "What makes hikers rate a National Park trail highly? I analyzed 3,147 trails in 44 parks to find out.",
