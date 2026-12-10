@@ -1,6 +1,6 @@
 ---
-title: "Mapping the Wild"
-subtitle: "A Case Study on Trail Appeal Across National Parks"
+title: "Worth the Climb"
+subtitle: "What 3,147 National Park trails reveal about five-star hikes"
 author: "Jason Marks"
 date: today
 format:
