@@ -15,6 +15,7 @@ format:
     fig-width: 8
     fig-height: 5
 execute:
+  echo: true
   warning: false
   message: false
 ---
@@ -72,7 +73,9 @@ yes_no <- function(x) factor(if_else(x, "Yes", "No"), levels = c("No", "Yes"))
 
 trails <- trails_raw |>
   filter(number_of_reviews > 0, length_meters > 0) |>
-  filter(n() >= 10, .by = park_name) |>
+  group_by(park_name) |>
+  filter(n() >= 10) |>
+  ungroup() |>
   mutate(
     length_miles        = length_meters / 1609.344,
     elevation_gain_feet = elevation_gain_meters * 3.28084,
@@ -93,13 +96,15 @@ Length and elevation are extremely right-skewed. The median trail is about 6.5 m
 ```{r}
 #| label: plot-skew
 #| fig-height: 3.5
-trails |>
-  select(`Length (miles)` = length_miles, `Elevation gain (feet)` = elevation_gain_feet) |>
-  pivot_longer(everything(), names_to = "measure", values_to = "value") |>
-  ggplot(aes(value)) +
+p_length <- ggplot(trails, aes(length_miles)) +
   geom_histogram(bins = 50, fill = "#5b7083") +
-  facet_wrap(~ measure, scales = "free") +
-  labs(x = NULL, y = "Trails")
+  labs(title = "Length", x = "Miles", y = "Trails")
+
+p_elev <- ggplot(trails, aes(elevation_gain_feet)) +
+  geom_histogram(bins = 50, fill = "#5b7083") +
+  labs(title = "Elevation gain", x = "Feet", y = "Trails")
+
+p_length + p_elev
 ```
 
 Because of that, I model them on the log scale. Practically, going from a 2 to a 4 mile hike is a much bigger change in experience than going from 50 to 52, and logs capture that. I used `log1p()` for elevation because 25 trails have 0 feet of gain, and `log(0)` is undefined.
@@ -126,8 +131,7 @@ trail_model <- lm(
 
 # Coefficients for the trail features (park effects shown later via emmeans)
 tidy(trail_model) |>
-  filter(!str_detect(term, "park_name")) |>
-  mutate(across(where(is.numeric), \(x) round(x, 4)))
+  filter(!str_detect(term, "park_name"))
 
 glance(trail_model) |>
   select(r.squared, adj.r.squared, nobs)
@@ -164,21 +168,10 @@ view_df <- summary(view_route) |>
                             "Loop" = "loop",
                             "Point to point" = "point to point"))
 
-# size of the view effect on out and back trails, and where to put its label
-oab <- view_df |>
-  filter(route == "Out and back") |>
-  summarise(gap     = emmean[has_views == "Yes"] - emmean[has_views == "No"],
-            label_y = max(upper.CL) + 0.04)
-oab_gap     <- pull(oab, gap)
-oab_label_y <- pull(oab, label_y)
-
 ggplot(view_df, aes(x = route, y = emmean, color = has_views)) +
   geom_linerange(aes(ymin = lower.CL, ymax = upper.CL),
                  linewidth = 1.1, position = position_dodge(0.45)) +
   geom_point(size = 4, position = position_dodge(0.45)) +
-  annotate("text", x = 1, y = oab_label_y,
-           label = str_glue("+{round(oab_gap, 2)} stars"),
-           color = "#1d6b52", fontface = "bold", size = 4.2) +
   scale_color_manual(values = c(No = "#9aa3ad", Yes = "#1d6b52"),
                      labels = c(No = "Without views", Yes = "With views")) +
   scale_y_continuous(labels = scales::label_number(accuracy = 0.1)) +
@@ -232,8 +225,7 @@ feature_effects <- bind_rows(
 ) |>
   select(feature, estimate, lower.CL, upper.CL, p.value)
 
-feature_effects |>
-  mutate(across(where(is.numeric), \(x) round(x, 3)))
+feature_effects
 ```
 
 1. **Waterfall: +0.10 stars.** Clearly positive, and the same on every trail.
@@ -266,7 +258,8 @@ park_emm <- emmeans(trail_model, ~ park_name) |>
   as_tibble()
 
 raw_avg <- trails |>
-  summarise(raw_mean = mean(average_rating), n_trails = n(), .by = park_name)
+  group_by(park_name) |>
+  summarise(raw_mean = mean(average_rating), n_trails = n())
 
 leaderboard <- park_emm |>
   left_join(raw_avg, by = "park_name") |>
